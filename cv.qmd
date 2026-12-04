@@ -10,10 +10,25 @@ format:
     link-external-newwindow: true
     theme: cosmo
     embed-resources: true
-  pdf:
+  typst:
     toc: false
     number-sections: false
-    geometry: margin=1in
+    papersize: us-letter
+    margin:
+      x: 0.85in
+      y: 0.8in
+    fontsize: 10.5pt
+    include-in-header:
+      text: |
+        #set text(fill: rgb("#18212c"))
+        #show heading: set text(fill: rgb("#173856"))
+        #show link: set text(fill: rgb("#215783"))
+        #set page(numbering: "1", number-align: center)
+format-links:
+  - html
+  - format: typst
+    text: PDF
+    icon: file-pdf
 execute:
   echo: false
   warning: false
@@ -23,31 +38,30 @@ execute:
 <!-- Periodically check https://www.deadlinkchecker.com/ -->
 <!-- Last: January 2026 -->
 
-<!-- add lt modified date -->
-```{r last-updated, echo=FALSE, results='asis'}
-if (knitr::is_latex_output()) {
-  cat(
-    "\\begingroup\n",
-    "\\hfill\\footnotesize Last updated: ",
-    format(Sys.Date(), "%B %Y"),
-    "\n\\endgroup\n\n",
-    sep = ""
-  )
+```{r last-updated, results='asis'}
+updated <- format(Sys.Date(), "%B %Y")
+if (knitr::pandoc_to("typst")) {
+  cat(sprintf(
+    '\n```{=typst}\n#align(right)[#text(size: 8pt, fill: rgb("#546270"))[Last updated: %s]]\n```\n\n',
+    updated
+  ))
 } else {
   cat(sprintf(
-    "<div style='text-align:right;font-size:0.8em;color:#666;'>Last updated: %s</div>",
-    format(Sys.Date(), "%B %Y")
+    "<div style='text-align:right;font-size:0.8em;color:#666;'>Last updated: %s</div>\n\n",
+    updated
   ))
+  cat('::: {.callout-note appearance="minimal"}\n')
 }
 ```
 
-::: {.callout-note appearance="minimal"}
 **Rebecca W. Bushnell Professor of Criminology**  
 [Department of Criminology](https://crim.sas.upenn.edu/)  
 [Department of Statistics and Data Science](https://statistics.wharton.upenn.edu/)  
 University of Pennsylvania -- Philadelphia, PA  
 (215) 573-9109 · gridge@upenn.edu
-:::
+```{r contact-box-end, results="asis"}
+if (knitr::is_html_output()) cat("\n:::\n")
+```
 
 ## Education
 
@@ -896,64 +910,65 @@ Second International Conference on Knowledge Discovery and Data Mining (KDD-96),
 
 ### Courses
 
-```{r}
+```{r course-table, results="asis"}
+#| tbl-colwidths: [8, 48, 14, 30]
+
 library(dplyr)
-library(knitr)
-library(kableExtra)
 
 df <- tibble::tribble(
-  ~Year, ~Course,                                              ~Enrollment, ~Institution,
-  2026, "Machine Learning for Social Science",                 26,          "University of Pennsylvania",
-  2025, "Machine Learning for Social Science",                 18,          "University of Pennsylvania",
-  2025, "Data Analytics in R",                                 32,          "University of Pennsylvania",
-  2024, "Machine Learning for Social Science",                 29,          "University of Pennsylvania",
-  2024, "Data Analytics in R",                                 28,          "University of Pennsylvania",
-  2023, "Data Analytics in R",                                 36,          "University of Pennsylvania",
-  2022, "Data Analytics in R",                                 30,          "University of Pennsylvania",
-  2022, "Criminology in Practice",                             9,           "University of Pennsylvania",
-  2021, "Data Analytics in R",                                 31,          "University of Pennsylvania",
-  2021, "Criminology in Practice",                             13,          "University of Pennsylvania",
-  2020, "Criminal Justice",                                    134,         "University of Pennsylvania",
-  2020, "Research Methods",                                    13,          "University of Pennsylvania",
-  2020, "Mathematical Statistics for Criminology",             5,           "University of Pennsylvania",
-  2020, "Data Analytics in R",                                 38,          "University of Pennsylvania",
-  2020, "Criminology in Practice",                             15,          "University of Pennsylvania",
-  2019, "Data Analytics in R",                                 32,          "University of Pennsylvania",
-  2019, "Criminology in Practice",                             14,          "University of Pennsylvania",
-  2018, "Statistics for Social Science",                       27,          "University of Pennsylvania",
-  2018, "Criminal Justice Data Analytics",                     33,          "University of Pennsylvania",
-  2018, "Criminology in Practice",                             17,          "University of Pennsylvania",
-  2017, "Statistics for Social Science",                       15,          "University of Pennsylvania",
-  2017, "Criminal Justice Data Analytics",                     36,          "University of Pennsylvania",
-  2017, "Criminology in Practice",                             19,          "University of Pennsylvania",
-  2016, "Statistics for Social Science",                       18,          "University of Pennsylvania",
-  2016, "Criminal Justice Data Analytics",                     23,          "University of Pennsylvania",
-  2016, "Criminology in Practice",                             16,          "University of Pennsylvania",
-  2016, "Research Methods",                                    20,          "University of Pennsylvania",
-  2015, "Criminology in Practice",                             23,          "University of Pennsylvania",
-  2015, "Criminal Justice Data Analytics",                     32,          "University of Pennsylvania",
-  2015, "Criminal Justice Data Analytics",                     14,          "University of Pennsylvania",
-  2014, "Criminology in Practice",                             12,          "University of Pennsylvania",
-  2011, "Applied Statistics",                                  39,          "UC Irvine",
-  2010, "Applied Statistics",                                  25,          "UC Irvine",
-  2009, "Empirical Analysis",                                  23,          "RAND School of Public Policy",
-  2009, "Applied Statistics",                                  21,          "UC Irvine",
-  2008, "Empirical Analysis",                                  21,          "RAND School of Public Policy",
-  2008, "Applied Statistics",                                  20,          "UC Irvine",
-  2007, "Empirical Analysis",                                  18,          "RAND School of Public Policy",
-  2007, "Applied Statistics",                                  21,          "UC Irvine",
-  2006, "Modern Prediction and Modeling Methods",              19,          "RAND School of Public Policy",
-  2006, "Empirical Analysis",                                  20,          "RAND School of Public Policy",
-  2006, "Applied Statistics",                                  24,          "UC Irvine",
-  2005, "Applied Statistics",                                  21,          "UC Irvine",
-  2004, "Calculus",                                            15,          "RAND School of Public Policy",
-  2004, "Modern Prediction and Modeling Methods",              12,          "RAND School of Public Policy",
-  2003, "Mathematics for Policy Analysis",                     15,          "RAND School of Public Policy",
-  2002, "Modern Prediction and Modeling Methods",              6,           "RAND School of Public Policy",
-  2000, "Basic Statistics",                                    150,         "University of Washington",
-  2000, "Statistical Computing",                               10,          "University of Washington",
-  1999, "Basic Statistics",                                    150,         "University of Washington",
-  1999, "Introduction to Mathematical Statistics",             45,          "University of Washington",
+  ~Year, ~Course,                         ~Enrollment, ~Institution,
+  2026, "Criminal Justice Data Analytics",          26, "University of Pennsylvania",
+  2026, "Machine Learning for Social Science",      26, "University of Pennsylvania",
+  2025, "Machine Learning for Social Science",      18, "University of Pennsylvania",
+  2025, "Criminal Justice Data Analytics",          32, "University of Pennsylvania",
+  2024, "Machine Learning for Social Science",      29, "University of Pennsylvania",
+  2024, "Criminal Justice Data Analytics",          28, "University of Pennsylvania",
+  2023, "Criminal Justice Data Analytics",          36, "University of Pennsylvania",
+  2022, "Criminal Justice Data Analytics",          30, "University of Pennsylvania",
+  2022, "Criminology in Practice",                   9, "University of Pennsylvania",
+  2021, "Criminal Justice Data Analytics",          31, "University of Pennsylvania",
+  2021, "Criminology in Practice",                  13, "University of Pennsylvania",
+  2020, "Criminal Justice",                        134, "University of Pennsylvania",
+  2020, "Research Methods",                         13, "University of Pennsylvania",
+  2020, "Mathematical Statistics for Criminology",   5, "University of Pennsylvania",
+  2020, "Data Analytics in R",                      38, "University of Pennsylvania",
+  2020, "Criminology in Practice",                  15, "University of Pennsylvania",
+  2019, "Data Analytics in R",                      32, "University of Pennsylvania",
+  2019, "Criminology in Practice",                  14, "University of Pennsylvania",
+  2018, "Statistics for Social Science",            27, "University of Pennsylvania",
+  2018, "Criminal Justice Data Analytics",          33, "University of Pennsylvania",
+  2018, "Criminology in Practice",                  17, "University of Pennsylvania",
+  2017, "Statistics for Social Science",            15, "University of Pennsylvania",
+  2017, "Criminal Justice Data Analytics",          36, "University of Pennsylvania",
+  2017, "Criminology in Practice",                  19, "University of Pennsylvania",
+  2016, "Statistics for Social Science",            18, "University of Pennsylvania",
+  2016, "Criminal Justice Data Analytics",          23, "University of Pennsylvania",
+  2016, "Criminology in Practice",                  16, "University of Pennsylvania",
+  2016, "Research Methods",                         20, "University of Pennsylvania",
+  2015, "Criminology in Practice",                  23, "University of Pennsylvania",
+  2015, "Criminal Justice Data Analytics",          32, "University of Pennsylvania",
+  2015, "Criminal Justice Data Analytics",          14, "University of Pennsylvania",
+  2014, "Criminology in Practice",                  12, "University of Pennsylvania",
+  2011, "Applied Statistics",                       39, "UC Irvine",
+  2010, "Applied Statistics",                       25, "UC Irvine",
+  2009, "Empirical Analysis",                       23, "RAND School of Public Policy",
+  2009, "Applied Statistics",                       21, "UC Irvine",
+  2008, "Empirical Analysis",                       21, "RAND School of Public Policy",
+  2008, "Applied Statistics",                       20, "UC Irvine",
+  2007, "Empirical Analysis",                       18, "RAND School of Public Policy",
+  2007, "Applied Statistics",                       21, "UC Irvine",
+  2006, "Modern Prediction and Modeling Methods",   19, "RAND School of Public Policy",
+  2006, "Empirical Analysis",                       20, "RAND School of Public Policy",
+  2006, "Applied Statistics",                       24, "UC Irvine",
+  2005, "Applied Statistics",                       21, "UC Irvine",
+  2004, "Calculus",                                 15, "RAND School of Public Policy",
+  2004, "Modern Prediction and Modeling Methods",   12, "RAND School of Public Policy",
+  2003, "Mathematics for Policy Analysis",          15, "RAND School of Public Policy",
+  2002, "Modern Prediction and Modeling Methods",    6, "RAND School of Public Policy",
+  2000, "Basic Statistics",                        150, "University of Washington",
+  2000, "Statistical Computing",                    10, "University of Washington",
+  1999, "Basic Statistics",                        150, "University of Washington",
+  1999, "Introduction to Mathematical Statistics",  45, "University of Washington",
   1998, "Probability and Statistics in Engineering and Science",74,         "University of Washington"
 )
 
@@ -976,18 +991,5 @@ df <- df |>
                    "", Year))
 
 
-fmt <- if (knitr::is_latex_output()) "latex" else "html"
-
-df |>
-  kable(
-    format = fmt,
-    booktabs = TRUE,
-    longtable = knitr::is_latex_output()
-  ) |>
-  kable_styling(
-    full_width = FALSE,
-    position = "left",
-    font_size = if (knitr::is_latex_output()) 9 else NULL,
-    latex_options = if (knitr::is_latex_output()) "repeat_header" else NULL
-  )
+knitr::kable(df, format = "pipe", align = c("l", "l", "r", "l"))
 ```
