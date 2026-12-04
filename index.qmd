@@ -4,6 +4,7 @@ format:
   html:
     toc: false
     number-sections: false
+    theme: darkly
 execute:
   echo: false
   warning: false
