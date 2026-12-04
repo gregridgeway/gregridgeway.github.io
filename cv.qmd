@@ -133,8 +133,10 @@ University of Pennsylvania -- Philadelphia, PA
 - **2024**, [Fellow](https://expcrim.org/whats-aec/), Academy of Experimental Criminology
 - **2013**, [Fellow](https://gregridgeway.github.io/assets/2013ASAFellows.pdf), American Statistical Association
 - **2007**, American Statistical Association [Outstanding Statistical Application Award](https://www.amstat.org/your-career/awards/outstanding-statistical-application-award) (with J. Grogger) for "Testing for racial profiling in traffic stops from behind a veil of darkness"
+
   RAND Gold Medal Award for contributions advancing RAND’s mission
 - **2005**, Commendation by ATF Los Angeles Field Division and the Attorney General of California for contributions to reducing firearms-related crimes in Los Angeles
+
   RAND President’s Choice Award for developing pioneering methods for racial profiling.
 - **1999**, Z.W. Birnbaum Award (UW Department of Statistics) for excellence in research and presentation
 
@@ -178,16 +180,6 @@ University of Pennsylvania -- Philadelphia, PA
 - **2001-2002** -- Principal Investigator, "Data mining and Columbia counterdrug strategies," Office of the Secretary of Defense (three projects) $57,845, $27,965, $19,165
 
 ## Publications
-
-### Working papers
-
-G. Ridgeway and C. Loeffler (2027). "Crime statistics," *Annual Review of Statistics and Its Applications*, 14.
-
-J.R. Gyourko and G. Ridgeway. "Safeguarding the credit records of youth in foster care: What interventions reduce risk of child identity fraud?"
-
-### Under review
-
-R. Hester, G. Ridgeway, and R. Labrecque. "Balancing predictive accuracy with racial and ethnic fairness in criminal justice risk assessments"
 
 ### Peer-reviewed articles
 
