@@ -8,7 +8,7 @@ format:
     anchor-sections: true
     smooth-scroll: true
     link-external-newwindow: true
-    theme: cosmo
+    theme: darkly
     embed-resources: true
   typst:
     toc: false
@@ -47,7 +47,7 @@ if (knitr::pandoc_to("typst")) {
   ))
 } else {
   cat(sprintf(
-    "<div style='text-align:right;font-size:0.8em;color:#666;'>Last updated: %s</div>\n\n",
+    '<div class="text-end small text-body-secondary">Last updated: %s</div>\n\n',
     updated
   ))
   cat('::: {.callout-note appearance="minimal"}\n')
